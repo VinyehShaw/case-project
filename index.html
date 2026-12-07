@@ -12,8 +12,8 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="From Given to Gathered Evidence: Agentic Learning for Longitudinal Medical Reasoning">
   <meta property="og:description" content="CASE: Clinical Agents for Seeking Evidence — an 8B vision–language agent that decides which visit, organ, MRI sequence, slice and tool to inspect, evaluated on a longitudinal benchmark built on UK Biobank.">
-  <meta property="og:image" content="static/images/fig1_benchmark.png">
-  <meta property="og:url" content="https://vinyehshaw.github.io/CASE/">
+  <meta property="og:image" content="https://vinyehshaw.github.io/case-project/static/images/fig1_benchmark.png">
+  <meta property="og:url" content="https://vinyehshaw.github.io/case-project/">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="static/images/favicon.ico" sizes="any">
@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="static/css/style.css?v=19">
+  <link rel="stylesheet" href="static/css/style.css?v=26">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -37,7 +37,7 @@
     <a class="nav__brand" href="#top" aria-label="CASE, back to top"><img src="static/images/favicon_192.png" width="40" height="40" alt=""><span class="nav__name">CASE<svg class="nav__braille" viewBox="-0.5 -0.5 9.8 3" aria-hidden="true" focusable="false"><title>CASE in Braille</title><circle cx="0" cy="0" r="0.36"/><circle cx="1" cy="0" r="0.36"/><circle cx="2.6" cy="0" r="0.36"/><circle cx="5.2" cy="1" r="0.36"/><circle cx="5.2" cy="2" r="0.36"/><circle cx="6.2" cy="0" r="0.36"/><circle cx="7.8" cy="0" r="0.36"/><circle cx="8.8" cy="1" r="0.36"/></svg></span><span class="nav__full">: Clinical Agents for Seeking Evidence</span></a>
     <nav aria-label="Sections">
       <ul class="nav__links">
-        <li><a href="#motivation">Motivation</a></li>
+        <li><a href="#introduction">Introduction</a></li>
         <li><a href="#benchmark">Benchmark</a></li>
         <li><a href="#method">Method</a></li>
         <li><a href="#explainer" class="nav__link--demo">Demo</a></li>
@@ -52,6 +52,7 @@
 
   <!-- a) Hero -->
   <section class="hero" id="top">
+    <button class="hero__restore" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>Show full header</button>
     <div class="container hero__inner">
       <div class="hero__head">
         <img class="hero__logo" src="static/images/hero_bears.jpg" width="1672" height="941" alt="Bears in the Infinite Medical Archive — a bear in a lab coat flying through a library of medical records">
@@ -83,6 +84,29 @@
           Docker
         </a>
       </div>
+      <div class="intro" id="introduction">
+        <div class="intro-video" data-intro-video>
+          <video src="static/video/CASE_intro.mp4" poster="static/images/video_poster.jpg" width="1600" height="900" preload="none" playsinline controls aria-label="Five-minute introduction video, English narration with subtitles"></video>
+          <button class="intro-video__play" type="button" hidden><span class="intro-video__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.6v12.8L18.6 12z"/></svg></span>Watch the introduction<span class="intro-video__len">5 min</span></button>
+          <button class="intro-video__play intro-video__replay" type="button" hidden><span class="intro-video__icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="stroke"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg></span>Replay</button>
+        </div>
+        <nav class="intro-chapters" data-intro-chapters data-duration="299.9" aria-label="Video chapters">
+          <div class="intro-chapters__rail" aria-hidden="true"></div>
+          <ol class="intro-chapters__list">
+            <li><button type="button" data-t="0.0"><span class="intro-chapters__t">0:00</span>Why medical benchmarks fall short</button></li>
+            <li><button type="button" data-t="18.9"><span class="intro-chapters__t">0:19</span>Real patients, real records</button></li>
+            <li><button type="button" data-t="44.4"><span class="intro-chapters__t">0:44</span>Agents: foundation model + harness</button></li>
+            <li><button type="button" data-t="74.7"><span class="intro-chapters__t">1:15</span>CASE and CASE Bench</button></li>
+            <li><button type="button" data-t="112.9"><span class="intro-chapters__t">1:53</span>Tools and tasks</button></li>
+            <li><button type="button" data-t="147.7"><span class="intro-chapters__t">2:28</span>Two cases: liver and heart</button></li>
+            <li><button type="button" data-t="178.0"><span class="intro-chapters__t">2:58</span>Training: distillation and reinforcement learning</button></li>
+            <li><button type="button" data-t="211.3"><span class="intro-chapters__t">3:31</span>Answering well: rubric-based AI feedback</button></li>
+            <li><button type="button" data-t="231.3"><span class="intro-chapters__t">3:51</span>Privileged self-distillation (OPSD)</button></li>
+            <li><button type="button" data-t="264.5"><span class="intro-chapters__t">4:25</span>Independent judges</button></li>
+            <li><button type="button" data-t="277.8"><span class="intro-chapters__t">4:38</span>Results</button></li>
+          </ol>
+        </nav>
+      </div>
       <p class="tldr"><span class="tldr__tag">TL;DR</span> We explore how a compact 8B vision–language agent can learn to seek longitudinal clinical evidence — deciding which visit, organ, MRI sequence, slice and tool to inspect — and introduce a longitudinal multimodal benchmark built on UK Biobank to evaluate it.</p>
     </div>
   </section>
@@ -111,79 +135,10 @@
     </div>
   </section>
 
-  <!-- d) Given vs Gathered -->
-  <section class="section section--alt" id="motivation">
-    <div class="container">
-      <div class="reveal">
-        <h2 class="section__title"><span class="section__num">02</span>Given vs. gathered evidence</h2>
-        <p class="lead">Conventional medical benchmarks hand the model preselected evidence and ask for an answer. In real longitudinal care, the evidence must be <em>found</em>: across clinical records, visits, organs, MRI sequences and slices. CASE evaluates whether an agent can decide what patient evidence to inspect before it concludes.</p>
-      </div>
-      <div class="contrast reveal">
-        <article class="contrast__col contrast__col--given">
-          <p class="contrast__kicker">Given</p>
-          <h3>Fixed-context QA</h3>
-          <ol class="flow" aria-label="Fixed-context QA flow">
-            <li class="flow__node">Preselected evidence packet</li>
-            <li class="flow__node">Question</li>
-            <li class="flow__node flow__node--end">Answer</li>
-          </ol>
-          <ul class="contrast__notes">
-            <li>Evidence is chosen in advance</li>
-            <li>One pass, no follow-up inspection</li>
-            <li>Tests reasoning over what is shown</li>
-          </ul>
-        </article>
-        <div class="contrast__vs" aria-hidden="true">vs</div>
-        <article class="contrast__col contrast__col--gathered">
-          <p class="contrast__kicker">Gathered</p>
-          <h3>Evidence-seeking agent</h3>
-          <ol class="flow flow--loop" aria-label="Evidence-seeking agent flow">
-            <li class="flow__node">Question + initial clinical context</li>
-            <li class="flow__node flow__node--loop">
-              <span>Decide</span>
-              <span class="flow__chips"><span>visit</span><span>organ</span><span>sequence</span><span>slice</span><span>tool</span></span>
-              <span>Observe → repeat</span>
-            </li>
-            <li class="flow__node flow__node--end">P1–P5 synthesis → Answer</li>
-          </ol>
-          <ul class="contrast__notes">
-            <li>Agent selects what to inspect and compare</li>
-            <li>Baseline and follow-up MRI across visits</li>
-            <li>Tests investigation, not only recall</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- e) Contributions -->
-  <section class="section" id="contributions">
-    <div class="container">
-      <h2 class="section__title reveal"><span class="section__num">03</span>Contributions</h2>
-      <div class="grid grid--3">
-        <article class="card reveal">
-          <span class="card__index">1</span>
-          <h3>Rethinking longitudinal reasoning as evidence seeking</h3>
-          <p>Agents must decide what patient evidence to inspect before reaching a conclusion, rather than reason over evidence that has been preselected for them — beyond fixed-context evaluation.</p>
-        </article>
-        <article class="card reveal">
-          <span class="card__index">2</span>
-          <h3>Clinical agents as evidence-seeking investigators</h3>
-          <p>Role-specific Clinical Agents for Seeking Evidence, a patient-level tool-use harness, and a longitudinal multimodal benchmark on UK Biobank — navigating heterogeneous evidence and invoking specialist tools.</p>
-        </article>
-        <article class="card reveal">
-          <span class="card__index">3</span>
-          <h3>On-policy RL: seek evidence, not answers</h3>
-          <p>The policy is optimized on its own environment interactions, calling tools to gather evidence. No answer supervision: rubric feedback and advantage reward how trajectories are built.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- f) Benchmark -->
   <section class="section section--alt" id="benchmark">
     <div class="container">
-      <h2 class="section__title reveal"><span class="section__num">04</span>The CASE benchmark</h2>
+      <h2 class="section__title reveal"><span class="section__num">02</span>The CASE benchmark</h2>
       <dl class="stats reveal">
         <div class="stat"><dt>clinical questions</dt><dd><span class="count" data-target="50401">50,401</span></dd></div>
         <div class="stat"><dt>participants</dt><dd><span class="count" data-target="4739">4,739</span></dd></div>
@@ -221,7 +176,7 @@
   <section class="section" id="roles">
     <div class="container">
       <div class="reveal">
-        <h2 class="section__title"><span class="section__num">05</span>Three evidence-seeking roles</h2>
+        <h2 class="section__title"><span class="section__num">03</span>Three evidence-seeking roles</h2>
         <p class="lead">One shared policy instantiates three workflows, differing only by role prompt and tool registry. Every role ends with the same five-phase synthesis.</p>
       </div>
       <div class="grid grid--3">
@@ -272,7 +227,7 @@
   <!-- h) Method -->
   <section class="section section--alt" id="method">
     <div class="container">
-      <h2 class="section__title reveal"><span class="section__num">06</span>Method</h2>
+      <h2 class="section__title reveal"><span class="section__num">04</span>Method</h2>
     </div>
     <div class="container container--wide">
       <figure class="figure figure--narrow reveal">
@@ -430,7 +385,7 @@
   <!-- i) Results -->
   <section class="section" id="results">
     <div class="container">
-      <h2 class="section__title reveal"><span class="section__num">07</span>Results</h2>
+      <h2 class="section__title reveal"><span class="section__num">05</span>Results</h2>
       <div class="callout reveal">
         <div class="callout__nums">
           <p><b>+16%</b><span>relative over GPT-5.4</span></p>
@@ -507,7 +462,7 @@
   <!-- j) Ablation -->
   <section class="section section--alt" id="ablation">
     <div class="container">
-      <h2 class="section__title reveal"><span class="section__num">08</span>Ablation</h2>
+      <h2 class="section__title reveal"><span class="section__num">06</span>Ablation</h2>
       <div class="split split--ablation">
         <div class="table-wrap reveal">
           <table class="table">
@@ -590,7 +545,7 @@
     <div class="container">
       <div class="split split--evidence">
         <div class="reveal">
-          <h2 class="section__title"><span class="section__num">09</span>Evidence dependence</h2>
+          <h2 class="section__title"><span class="section__num">07</span>Evidence dependence</h2>
           <p class="lead">Accuracy depends on what the agent can gather. Removing adaptive acquisition, or any evidence source, lowers accuracy — the largest drops come from answering the question alone or from initial context only.</p>
         </div>
         <div class="table-wrap reveal">
@@ -615,7 +570,7 @@
     </main>
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-<script defer src="static/js/main.js?v=19"></script>
+<script defer src="static/js/main.js?v=26"></script>
 <script defer src="static/js/herotitle.js?v=19"></script>
 <script defer src="static/js/repeatviz.js?v=19"></script>
 <script defer src="static/js/explainer.js?v=19"></script>
